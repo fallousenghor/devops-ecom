@@ -1,0 +1,11 @@
+<h2>Liste des produits</h2>
+
+<p>Products count: {{ products.length }}</p>
+<p>lastResponse: {{ lastResponse | json }}</p>
+
+<div class="products">
+  <div class="product" *ngFor="let product of products">
+    <h3>{{ product.name }}</h3>
+    <p *ngIf="('description' in product) && product.description as d">{{ d }}</p>
+    <p>Prix : {{ product.price | currency }}</p>
+  </div>
